@@ -1,38 +1,244 @@
-.App {
+/* Background */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
   text-align: center;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Title */
+h2 {
+  margin-bottom: 20px;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Input Section */
+.input-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Input Box */
+.task-input {
+  width: 320px;
+  min-height: 45px;
+  max-height: 100px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+
+/* Button */
+.input-section button {
+  height: 45px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.input-section button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Columns */
+.columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Column */
+.column {
+  flex: 1;
+  min-width: 280px;
+  padding: 15px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.column h3 {
+  margin-bottom: 10px;
+}
+
+/* Column Colors */
+.column:nth-child(1) {
+  background: #eef4ff;
+}
+.column:nth-child(2) {
+  background: #fff7e6;
+}
+.column:nth-child(3) {
+  background: #edf9f1;
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 12px;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 8px;
+
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Task Text */
+.task-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+/* Time */
+.time {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Buttons inside card */
+.actions button {
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+/* Action Colors */
+.actions button:nth-child(1) {
+  background: #4caf50;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.actions button:nth-child(2) {
+  background: #ff9800;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.actions button:nth-child(3) {
+  background: #f44336;
+  color: white;
+}
+
+.actions button:hover {
+  transform: scale(1.1);
+}
+
+/* Edit Box */
+.edit-box {
+  width: 100%;
+  min-height: 50px;
+  max-height: 120px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+
+/* Save Button */
+.card button {
+  align-self: flex-end;
+  background: #4a90e2;
+  color: white;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+/* Owner */
+.owner {
+  background: #eef2ff;
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+/* Professional input box */
+.input-box {
+  display: flex;
+  align-items: center;
+  background: #f1f3f6;
+  border-radius: 10px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.input-box:focus-within {
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px;
+  font-size: 14px;
+  width: 150px;
+}
+
+.icon {
+  margin-right: 5px;
+}
+
+/* Owner tag */
+.card-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.owner-tag {
+  background: #eef2ff;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
 }
